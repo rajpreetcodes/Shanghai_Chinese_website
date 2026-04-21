@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fbf5e4;
+  --bg-deep: #0e4a2e;
+  --ink: #0b1510;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-brand-cream-50 text-brand-ink font-body antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection { @apply bg-brand-green-900 text-brand-cream-50; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-luxe {
+    @apply mx-auto w-full max-w-7xl px-5 md:px-8 lg:px-12;
+  }
+  .gold-line {
+    @apply h-px bg-gradient-to-r from-transparent via-brand-gold to-transparent;
+  }
+  .gold-text {
+    background: linear-gradient(135deg, #c9a54b 0%, #e6c978 50%, #c9a54b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-red px-7 py-3.5 text-sm font-semibold uppercase tracking-widest text-brand-cream-50 transition-all duration-200 hover:bg-brand-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-cream-50 cursor-pointer shadow-lg shadow-brand-red/20;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-gold/60 px-7 py-3.5 text-sm font-semibold uppercase tracking-widest text-brand-gold transition-all duration-200 hover:bg-brand-gold/10 hover:text-brand-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold cursor-pointer;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-green-900 px-7 py-3.5 text-sm font-semibold uppercase tracking-widest text-brand-cream-50 transition-all duration-200 hover:bg-brand-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold cursor-pointer;
+  }
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.3em] text-brand-gold font-semibold;
+  }
+  .section-label {
+    @apply font-chinese text-5xl md:text-6xl text-brand-green-900/10 leading-none select-none;
+  }
+  .paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.055 0 0 0 0 0.29 0 0 0 0 0.18 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .menu-dots::after {
+    content: "";
+    flex: 1;
+    margin: 0 0.75rem;
+    border-bottom: 1.5px dotted rgba(201, 165, 75, 0.5);
+    transform: translateY(-4px);
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .bg-noise { background-image: radial-gradient(rgba(11,21,16,0.04) 1px, transparent 1px); background-size: 4px 4px; }
+}

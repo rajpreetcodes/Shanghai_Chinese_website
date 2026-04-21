@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.zomato.com)",
+      "WebSearch",
+      "WebFetch(domain:www.justdial.com)",
+      "WebFetch(domain:www.swiggy.com)",
+      "WebFetch(domain:www.eazydiner.com)",
+      "WebFetch(domain:www.tripadvisor.in)",
+      "WebFetch(domain:magicpin.in)"
+    ]
+  }
+}
